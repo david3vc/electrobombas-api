@@ -14,10 +14,12 @@ namespace Electrobombas.Application.Services.Implementations
     public class PozoService : IPozoService
     {
         private readonly IPozoRepository _pozoRepository;
+        private readonly IMedicionMantenimientoRepository _medicionMantenimientoRepository;
 
-        public PozoService(IPozoRepository pozoRepository)
+        public PozoService(IPozoRepository pozoRepository, IMedicionMantenimientoRepository medicionMantenimientoRepository)
         {
             _pozoRepository = pozoRepository;
+            _medicionMantenimientoRepository = medicionMantenimientoRepository;
         }
         public async Task<PozoDto> CreateAsync(PozoSaveDto saveDto)
         {
@@ -70,7 +72,10 @@ namespace Electrobombas.Application.Services.Implementations
             var paging = new Paging() { PageNumber = request.Page, PageSize = request.PerPage };
 
             Expression<Func<Pozo, bool>> predicate = x =>
-                (string.IsNullOrWhiteSpace(filter.Numero) || x.Numero.ToUpper().Contains(filter.Numero.ToUpper()))
+                (string.IsNullOrWhiteSpace(filter.Busqueda)
+                 || x.Numero.ToUpper().Contains(filter.Busqueda)
+                 || (x.Ubicacion != null && x.Ubicacion.Descripcion != null && x.Ubicacion.Descripcion.ToUpper().Contains(filter.Busqueda)))
+                && (string.IsNullOrWhiteSpace(filter.Numero) || x.Numero.ToUpper().Contains(filter.Numero.ToUpper()))
                 && (!filter.IdUbicacion.HasValue || x.IdUbicacion == filter.IdUbicacion)
                 && (!filter.Estado.HasValue || x.Estado == filter.Estado);
 
@@ -96,7 +101,10 @@ namespace Electrobombas.Application.Services.Implementations
             Pozo? pozo = await _pozoRepository.FindByIdAsync(predicate, includes);
             if (pozo is null) throw PozoNotFound(id);
 
-            return pozo.ToDto();
+            int? idMantenimiento = pozo.Mantenimientos?.LastOrDefault()?.Id;
+            MedicionMantenimiento? medicionMantenimiento = await _medicionMantenimientoRepository.FindByIdAsync(m => m.IdMantenimiento == idMantenimiento);
+
+            return pozo.ToDto(medicionMantenimiento);
         }
 
         private NotFoundCoreException PozoNotFound(int id)

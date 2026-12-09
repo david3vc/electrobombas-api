@@ -1,4 +1,5 @@
 ﻿using Electrobombas.Application.Dtos.Mantenimientos;
+using Electrobombas.Application.Dtos.MedicionMantenimientos;
 using Electrobombas.Application.Dtos.TablaComunes;
 
 namespace Electrobombas.Application.Dtos.Pozos
@@ -17,5 +18,6 @@ namespace Electrobombas.Application.Dtos.Pozos
         public bool Estado { get; set; }
         public TablaComunDto? Ubicacion { get; set; }
         public List<MantenimientoDto>? Mantenimientos { get; set; }
+        public MedicionMantenimientoDto? UltimoMantenimiento { get; set; }
     }
 }

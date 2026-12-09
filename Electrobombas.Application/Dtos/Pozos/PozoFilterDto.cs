@@ -2,6 +2,7 @@
 {
     public class PozoFilterDto
     {
+        public string? Busqueda { get; set; }
         public string? Numero { get; set; }
         public string? Marca { get; set; }
         public decimal? Diametro { get; set; }
