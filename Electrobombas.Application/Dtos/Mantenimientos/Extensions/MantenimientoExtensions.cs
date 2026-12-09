@@ -1,4 +1,6 @@
-﻿using Electrobombas.Application.Dtos.MantenimientoTrabajadores.Extensions;
+﻿using Electrobombas.Application.Dtos.CambioEquipos.Extensions;
+using Electrobombas.Application.Dtos.MantenimientoTrabajadores.Extensions;
+using Electrobombas.Application.Dtos.MedicionMantenimientos.Extensions;
 using Electrobombas.Application.Dtos.Pozos.Extensions;
 using Electrobombas.Application.Dtos.TablaComunes.Extensions;
 using Electrobombas.Domain.Models;
@@ -24,7 +26,34 @@ namespace Electrobombas.Application.Dtos.Mantenimientos.Extensions
                 Trabajadores = mantenimiento?.MantenimientoTrabajadores?.ToDtoList(includeMantenimiento: false)
             };
 
+            public MantenimientoCompletoDto ToCompletoDto(bool includePozo = true) => new()
+            {
+                Id = mantenimiento.Id,
+                Fecha = mantenimiento.Fecha,
+                HoraInicio = mantenimiento.HoraInicio,
+                HoraFin = mantenimiento.HoraFin,
+                IdPozo = mantenimiento.IdPozo,
+                IdTipoMantenimiento = mantenimiento.IdTipoMantenimiento,
+                Observaciones = mantenimiento.Observaciones,
+                Estado = mantenimiento.Estado,
+                MedicionMantenimiento = mantenimiento?.MedicionMantenimiento?.ToDto(),
+                Pozo = includePozo ? mantenimiento?.Pozo?.ToDto() : null,
+                TipoMantenimiento = mantenimiento?.TipoMantenimiento?.ToDto(),
+                Trabajadores = mantenimiento?.MantenimientoTrabajadores?.ToDtoList(includeMantenimiento: false),
+                CambioEquipos = mantenimiento?.CambioEquipos?.ToDtoList()
+            };
+
             public void ApplyFrom(MantenimientoSaveDto saveDto)
+            {
+                mantenimiento.Fecha = saveDto.Fecha;
+                mantenimiento.HoraInicio = saveDto.HoraInicio;
+                mantenimiento.HoraFin = saveDto.HoraFin;
+                mantenimiento.IdPozo = saveDto.IdPozo;
+                mantenimiento.IdTipoMantenimiento = saveDto.IdTipoMantenimiento;
+                mantenimiento.Observaciones = saveDto.Observaciones;
+            }
+
+            public void ApplyFrom(MantenimientoCompletoSaveDto saveDto)
             {
                 mantenimiento.Fecha = saveDto.Fecha;
                 mantenimiento.HoraInicio = saveDto.HoraInicio;

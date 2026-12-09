@@ -178,5 +178,18 @@ namespace Electrobombas.Infraestructure.Cores.Persistences
 
             return new PagedResult<T>(data, pagin, totalElements);
         }
+
+        public async Task<T?> FindByIdAsync(Expression<Func<T, bool>> predicate, Func<IQueryable<T>, IQueryable<T>> includes, bool disableTracking = true)
+        {
+            IQueryable<T> query = _dbContext.Set<T>();
+
+            if (disableTracking)
+                query = query.AsNoTracking();
+
+            if (includes != null)
+                query = includes(query);
+
+            return await query.Where(predicate).FirstOrDefaultAsync();
+        }
     }
 }

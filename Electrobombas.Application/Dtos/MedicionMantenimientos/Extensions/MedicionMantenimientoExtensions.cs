@@ -11,6 +11,7 @@ namespace Electrobombas.Application.Dtos.MedicionMantenimientos.Extensions
         {
             public MedicionMantenimientoDto ToDto() => new()
             {
+                Id = medicionMantenimiento.Id,
                 IdMantenimiento = medicionMantenimiento.IdMantenimiento,
                 NivelEstatico = medicionMantenimiento.NivelEstatico,
                 Profundidad = medicionMantenimiento.Profundidad,

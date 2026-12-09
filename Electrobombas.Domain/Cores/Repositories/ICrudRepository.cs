@@ -12,6 +12,9 @@ namespace Electrobombas.Domain.Cores.Repositories
         Task<T?> FindByIdAsync(Expression<Func<T, bool>> predicate,
                                        List<Expression<Func<T, object>>>? includes = null,
                                        bool disableTracking = true);
+        Task<T?> FindByIdAsync(Expression<Func<T, bool>> predicate,
+                                       Func<IQueryable<T>, IQueryable<T>> includes,
+                                       bool disableTracking = true);
         Task<T?> FindFirstOrDefaultAsync(Expression<Func<T, bool>> predicate,
                                        List<Expression<Func<T, object>>>? includes = null,
                                        bool disableTracking = true);
