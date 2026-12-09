@@ -47,6 +47,15 @@ namespace Electrobombas.Api.Controllers
             return TypedResults.CreatedAtRoute(response, "GetMantenimientoTrabajadorById", new { id = response.Id });
         }
 
+        // POST api/values
+        [HttpPost("list")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<MantenimientoTrabajadorDto>))]
+        public async Task<Ok<List<MantenimientoTrabajadorDto>>> PostList([FromBody] List<MantenimientoTrabajadorSaveDto> saveDto)
+        {
+            var response = await _mantenimientoTrabajadorService.CreateListAsync(saveDto);
+            return TypedResults.Ok(response);
+        }
+
         // PUT api/values/5
         [HttpPut("{id:int}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(MantenimientoTrabajadorDto))]

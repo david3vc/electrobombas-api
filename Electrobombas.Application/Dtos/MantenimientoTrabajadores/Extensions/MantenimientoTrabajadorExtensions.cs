@@ -1,5 +1,6 @@
 ﻿using Electrobombas.Application.Dtos.Mantenimientos;
 using Electrobombas.Application.Dtos.Mantenimientos.Extensions;
+using Electrobombas.Application.Dtos.TablaComunes.Extensions;
 using Electrobombas.Domain.Models;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ namespace Electrobombas.Application.Dtos.MantenimientoTrabajadores.Extensions
                 IdTrabajador = mantenimientoTrabajador.IdTrabajador,
                 Estado = mantenimientoTrabajador.Estado,
                 Mantenimiento = includeMantenimiento ? mantenimientoTrabajador?.Mantenimiento?.ToDto() : null,
+                Trabajador = mantenimientoTrabajador?.Trabajador?.ToDto(),
             };
 
             public void ApplyFrom(MantenimientoTrabajadorSaveDto saveDto)
@@ -39,6 +41,11 @@ namespace Electrobombas.Application.Dtos.MantenimientoTrabajadores.Extensions
         extension(IEnumerable<MantenimientoTrabajador> mantenimientoTrabajadores)
         {
             public List<MantenimientoTrabajadorDto> ToDtoList(bool includeMantenimiento = true) => mantenimientoTrabajadores.Select(m => m.ToDto(includeMantenimiento)).ToList();
+        }
+
+        extension(IEnumerable<MantenimientoTrabajadorSaveDto> mantenimientoTrabajadores)
+        {
+            public List<MantenimientoTrabajador> ToEntidadList() => mantenimientoTrabajadores.Select(m => m.ToEntidad()).ToList();
         }
     }
 }

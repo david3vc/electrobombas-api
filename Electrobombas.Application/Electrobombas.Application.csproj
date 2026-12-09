@@ -13,6 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Electrobombas.Core\Electrobombas.Core.csproj" />
     <ProjectReference Include="..\Electrobombas.Domain\Electrobombas.Domain.csproj" />
+    <ProjectReference Include="..\Electrobombas.Infraestructure\Electrobombas.Infraestructure.csproj" />
   </ItemGroup>
 
 </Project>
