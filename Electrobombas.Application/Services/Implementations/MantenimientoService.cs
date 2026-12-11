@@ -248,7 +248,7 @@ namespace Electrobombas.Application.Services.Implementations
             //};
             Mantenimiento? mantenimiento = await _mantenimientoRepository.FindByIdAsync(predicate, includes: query => query
                                                                                                         .Include(t => t.TipoMantenimiento)
-                                                                                                        .Include(t => t.Pozo)
+                                                                                                        .Include(t => t.Pozo.Ubicacion)
                                                                                                         .Include(t => t.MantenimientoTrabajadores
                                                                                                             .Where(t => t.Estado == true))
                                                                                                             .ThenInclude(t => t.Trabajador)
